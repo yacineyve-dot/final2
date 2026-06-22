@@ -1,0 +1,328 @@
+/* ==========================================================================
+   1. INITIALISATION, FONTS & VARIABLES GLOBAL
+   ========================================================================== */
+:root {
+    --tl-primary: #F2448D; 
+    --tl-line: #e5e7eb;    
+    --tl-bg-card: #ffffff; 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f9fafb;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. NAVBAR MODERNE UNIFIÉE (COMMUNE A TOUTES LES PAGES)
+   ========================================================================== */
+.navbar {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.img img { 
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #1f2937;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #F2448D;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #F2448D;
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a:hover::after, .nav-links a.active::after {
+    width: 100%;
+}
+
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #F2448D;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* ==========================================================================
+   3. DISPOSITION DU CORPS DE PAGE (STRUCTURE 50/50 XXL GRAND FORMAT)
+   ========================================================================== */
+.explication {
+    display: flex;
+    gap: 70px; 
+    align-items: center; /* Centrage vertical pour plus d'équilibre */
+    max-width: 1440px; 
+    margin: 60px auto;
+    padding: 0 30px;
+}
+
+/* --- BLOC GAUCHE --- */
+.titre {
+    width: 55%; 
+}
+
+.page-number {
+    color: #F2448D;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.debuttitre {
+    font-size: 56px; 
+    line-height: 1.15;
+    color: #1f2937;
+    letter-spacing: -1px;
+}
+
+.fintitre {
+    font-size: 56px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+    line-height: 1.15;
+}
+
+.fintitre strong {
+    color: #F2448D;
+}
+
+.intro {
+    font-size: 22px; 
+    line-height: 1.65;
+    color: #4b5563;
+    margin-bottom: 40px;
+}
+
+/* --- BLOC DROITE --- */
+.moi {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 45%;
+}
+
+/* ==========================================================================
+   4. STRUCTURES DES GRILLES DE STATISTIQUES (AGRANDIES XXL)
+   ========================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px; /* Espace élargi */
+    margin-top: 40px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 30px 15px; /* Augmenté */
+    border-radius: 20px; /* Coins plus doux style maquette */
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(242, 68, 141, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    color: #F2448D;
+    background-color: rgba(242, 68, 141, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    font-size: 1.3rem;
+}
+
+.stat-number {
+    font-size: 2.2rem; /* Plus imposant */
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 6px;
+}
+
+.stat-label {
+    font-size: 13px; /* Plus lisible */
+    color: #6b7280;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 35px; /* Plus d'espace entre les blocs */
+    position: relative;
+    padding-left: 20px;
+    width: 100%;
+}
+
+/* Ligne verticale reliant les étapes */
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 42px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    background-color: rgba(242, 68, 141, 0.15);
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background: #ffffff;
+    padding: 30px; /* Remplissage XXL */
+    border-radius: 24px; /* Coins plus généreux */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    z-index: 2;
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateX(5px);
+}
+
+.timeline-icon {
+    background-color: rgba(242, 68, 141, 0.1);
+    color: #F2448D;
+    width: 54px; /* Plus grand */
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.timeline-content h3 {
+    font-size: 1.25rem; /* Grand format */
+    color: #1f2937;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.timeline-content p {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+
+@media (max-width: 1100px) {
+    .explication {
+        flex-direction: column;
+        gap: 50px;
+        margin: 40px auto;
+    }
+    .titre, .moi {
+        width: 100%;
+    }
+    .debuttitre, .fintitre {
+        font-size: 46px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .menu-btn { display: flex; }
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 280px;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 100px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.08);
+    }
+    .nav-links.active { right: 0; }
+    
+    .menu-btn.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-btn.active .bar:nth-child(2) { opacity: 0; }
+    .menu-btn.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}

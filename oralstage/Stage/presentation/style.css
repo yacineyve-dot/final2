@@ -1,0 +1,298 @@
+/* --- INITIALISATION & VARIABLES --- */
+:root {
+    --tl-primary: #F2448D; 
+    --tl-line: #e5e7eb;    
+    --tl-bg-card: #ffffff; 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f9fafb;
+    color: #1f2937;
+}
+
+/* --- NAVBAR MODERNE --- */
+.navbar {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px; /* Élargi pour accompagner le design */
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.img img { 
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #1f2937;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #F2448D;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: #F2448D;
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #F2448D;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- STRUCTURE MAIN ÉLARGIE --- */
+.explication {
+    display: flex;
+    gap: 70px; /* Plus d'espace entre le texte et les blocs */
+    align-items: flex-start;
+    max-width: 1440px; /* Zone d'affichage plus large */
+    margin: 60px auto;
+    padding: 0 30px;
+}
+
+/* BLOC TEXTE DROIT ET COSTAUD */
+.titre {
+    width: 50%; /* Équilibré à 50/50 avec la droite */
+}
+
+.debuttitre {
+    font-size: 56px; /* Plus grand */
+    line-height: 1.15;
+    color: #1f2937;
+    letter-spacing: -1px;
+}
+
+.fintitre {
+    font-size: 56px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+.fintitre strong {
+    color: #F2448D;
+}
+
+.intro {
+    font-size: 22px; /* Grand et très lisible pour le jury */
+    line-height: 1.65;
+    color: #4b5563;
+    margin-bottom: 40px;
+}
+
+/* Bouton En Savoir Plus */
+.ensavoirplus a {
+    display: inline-block;
+    background-color: #F2448D;
+    color: white;
+    text-decoration: none;
+    font-size: 20px; /* Plus imposant */
+    font-weight: bold;
+    padding: 16px 40px;
+    border-radius: 30px;
+    transition: transform 0.2s, background-color 0.3s;
+    box-shadow: 0 5px 15px rgba(242, 68, 141, 0.3);
+}
+
+.ensavoirplus a:hover {
+    transform: translateY(-3px);
+    background-color: #d6337a;
+}
+
+/* --- BLOC PRÉSENTATION DROITE (PLUS MASSIF) --- */
+.moi {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    flex: 1;
+    width: 50%;
+}
+
+/* Grand carreau de profil (Agrandit au format Portrait) */
+.grandcarreaux {
+    width: 100%;
+    height: 380px; /* Augmenté de 280px à 380px */
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 36px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-profil {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.photo-overlay {
+    font-size: 20px; /* Plus grand */
+    font-weight: 600;
+    color: #9ca3af;
+    background: rgba(0, 0, 0, 0.02);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Grille des 4 gros blocs d'info */
+.petitscarreaux {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px; /* Plus d'air entre les blocs */
+}
+
+/* Carreau individuel plus spacieux */
+.card-info {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    padding: 35px 25px; /* Plus grand rembourrage intérieur */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(242, 68, 141, 0.06);
+}
+
+.card-info .label {
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #9ca3af;
+    letter-spacing: 0.8px;
+}
+
+.card-info .valeur {
+    font-size: 22px; /* Données bien visibles de loin */
+    font-weight: 700;
+    color: #1f2937;
+}
+
+/* --- RESPONSIVE MOBILE RE-CALIBRÉ --- */
+@media (max-width: 1100px) {
+    .explication {
+        flex-direction: column;
+        gap: 50px;
+        margin: 40px auto;
+    }
+    .titre, .moi {
+        width: 100%;
+    }
+    .debuttitre, .fintitre {
+        font-size: 46px;
+    }
+}
+
+@media (max-width: 600px) {
+    .petitscarreaux {
+        grid-template-columns: 1fr; /* Passage sur une seule colonne si l'écran est vraiment mini */
+    }
+    .grandcarreaux {
+        height: 300px;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .menu-btn { display: flex; }
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 280px;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 100px 40px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.08);
+    }
+    .nav-links.active { right: 0; }
+    
+    .menu-btn.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-btn.active .bar:nth-child(2) { opacity: 0; }
+    .menu-btn.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}
